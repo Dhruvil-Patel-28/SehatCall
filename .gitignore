@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.db
+*.db-shm
+*.db-wal
+
+# Env & Secrets
+.env
+backend/.env
+frontend/.env
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/public/vad/
+*.tsbuildinfo
+
+# OS
+.DS_Store
+Thumbs.db

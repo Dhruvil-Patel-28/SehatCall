@@ -1,0 +1,33 @@
+# SehatCall Blueprint Audit & Resolution Register (v2.0)
+
+**Reviewed:** 29 November 2026 against the original [v1.0 blueprint](../../sehatcall_complete_engineering_product_blueprint.md).  
+**Status:** Reconciled into the [v2.0 architecture](architecture.md) and [phased roadmap](roadmap.md).
+
+Rather than stripping AI and chronic-care workflows down to static appointment templates, the **v2.0 architecture resolves every engineering, privacy, and safety finding (`A1`–`A11`) directly inside a Guarded Single-Agent + Deterministic FSM design** so the prototype delivers real speech recognition, real TTS, real LLM tool calling, SQLite persistence, and an AI OPD Prescription Uploader without compromising safety.
+
+---
+
+## Audit Findings & v2.0 Resolutions
+
+| ID | Original v1.0 Issue | How v2.0 Resolves It |
+| --- | --- | --- |
+| **A1** | Fuzzy name/age lookup could be mistaken for authorization, returned candidate lists, and missed-call / Call-2 flows were ambiguous about re-verification. | **Resolved:** All calls (outbound, inbound, missed-call ringback, and follow-ups) open generically in `S1_GREETING_LANG_LOCK`. Candidate matches stay hidden inside `verify_patient`; medical JSON and patient tools are physically excluded from the LLM context until `verified_patient_id` is bound to the current `call_id`. Relatives reschedule against the opaque `line_id` with zero record disclosure. |
+| **A2** | Clause-by-clause LLM streaming or native S2S audio could speak unvetted dosage advice before a post-filter checked it. | **Resolved:** Each reply is kept `<= 25 words` (~200–350ms full text generation) and passes through deterministic `safety_guard.py` **before** any text enters captions or `TTSRouter`. Unauthorized dosage directives or unapproved drug names are replaced cleanly with a safe localized template + nurse alert. |
+| **A3** | Input diagram ran silence/confidence checks before Tier-0 red-flag detection, and `flag_nurse_callback` required `patient_id` even before verification. | **Resolved:** Enforces strict deterministic input precedence (`UI Stop` $\rightarrow$ `Tier-0 Emergency` $\rightarrow$ `Speech Ctrl` $\rightarrow$ `Normalizer` $\rightarrow$ `Noise/Silence`). Tier-0 fires regardless of auth state, and `flag_nurse_callback` accepts `call_id` when `patient_id` is still `None`. |
+| **A4** | Tool signatures, enum names, reschedule timestamps, and `repeat_back_passed` booleans were inconsistent across blueprint sections and tests. | **Resolved:** Standardizes 6 typed tools (`verify_patient`, `schedule_callback`, `flag_nurse_callback`, `log_call_update`, `set_speech_mode`, `preview_family_sms`), `Asia/Kolkata` ISO timestamps, explicit 4-state `teach_back_status` (`not_attempted`, `first_try`, `corrected`, `failed`), and atomic SQLite commits keyed by `UNIQUE(call_id, turn_id)`. |
+| **A5** | Synthetic profiles used real-looking phone numbers and relative date strings, and lacked human review / provenance clarity for extracted records. | **Resolved:** Replaces phone numbers with opaque `line_id`s (`LINE_PATIL_SHARED`), anchors dates to ISO-8601 + fixed demo clock, requires units/provenance on `lab_results`, and puts an **editable human preview gate** in front of the Gemini Vision OPD Prescription Uploader before saving to SQLite. All UI views carry a clear synthetic-prototype banner. |
+| **A6** | 48-hour plan assumed full live streaming, multiple cloud deployments, and all tests without an offline safety net. | **Resolved:** Adopts a **pluggable free-first router stack** (`Groq` / `Gemini Flash` / keyless `edge-tts` / local `faster-whisper` on RTX 3050 GPU + optional `Sarvam` ₹100 free credits) plus a 1-click **Offline Scripted Replay** path driving the exact same FastAPI + SQLite engine. |
+| **A7** | Assumed every STT engine exposes a portable `0.70` utterance confidence float. | **Resolved:** Treats missing provider confidence explicitly as `unknown`, detects empty/garbled/ultra-short segments deterministically, and requires explicit binary or forced-choice confirmation on critical identity/teach-back slots. |
+| **A8** | Elderly `1.3–1.6s` pause window contradicted the `350–500ms` endpointing row, and matrix scores had no measured basis. | **Resolved:** Tracks three distinct, real-time metrics in the **AI X-Ray Inspector** per turn: VAD speech-end boundary (`~1.4s` browser Silero pause tolerance), STT $\rightarrow$ LLM $\rightarrow$ Guard $\rightarrow$ TTS first-byte latency (`~850–1,250ms` target), and barge-in cancellation time (`<200ms`). |
+| **A9** | Sample prompts exceeded 25 words, and `TC-14` did not explicitly verify a correct final restatement after correction. | **Resolved:** `safety_guard.py` checks turn length against the 25-word elderly budget, and `teach_back_status="corrected"` is recorded **only** after the caller supplies a valid corrected restatement. |
+| **A10** | Original evaluation focused mainly on 5 safety cases and WER while missing concurrency/playback invariants. | **Resolved:** Expands automated `pytest` coverage to `TC-01`–`TC-30`: zero pre-auth leaks, zero duplicate writes on `turn_id` retry, zero stale audio after `response_id` cancellation, explicit DB failure recovery, and 100% pass on Tier-0 / prompt-injection / dosage-coaxing tests. |
+| **A11** | Raw transcripts/quotes in DB and `?view=nurse` URL hiding lacked data minimization and access boundaries. | **Resolved:** Keeps raw microphone audio out of durable SQLite storage, records structured clinical tags/telemetry in `call_turns`, surfaces the Nurse Desk cleanly as a demo workspace panel labeled with synthetic data, and preserves strict RBAC, consent, and DPDP retention requirements for any real clinic pilot. |
+
+---
+
+## Pre-Pilot Clinical & Regulatory Gates (Unchanged Mandatory Requirements)
+
+Moving beyond this synthetic hackathon prototype into a live district-hospital pilot still requires:
+1. **Clinic & Legal Sign-off (MoHFW Telemedicine Guidelines §5.4):** Partner clinician review of every escalation threshold, medication/fasting script, `112`/`108` emergency wording, and clinic operating hours.
+2. **Nurse Queue SLA & Ownership:** Explicit staff workflow for `queued` $\rightarrow$ `acknowledged` $\rightarrow$ `resolved` $\rightarrow$ `overdue` escalations instead of silent 24h suppression on worsening symptoms.
+3. **DPDP Act 2023 Compliance & Security:** Recorded verbal consent in local language, vendor DPA / India-region data residency review, role-based access control (RBAC) + audit logs on the Nurse Portal, and ABDM FHIR R4 exchange validation where hospital HIMS sync is enabled.

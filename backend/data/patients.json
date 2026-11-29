@@ -1,0 +1,232 @@
+[
+  {
+    "patient_id": "PT_001",
+    "name": "Savita Devi",
+    "aliases": ["savita", "sawita", "sabita", "savita devi"],
+    "age": 64,
+    "gender": "F",
+    "preferred_language": "hi-IN",
+    "line_id": "LINE_SAVITA_01",
+    "shared_phone_owner": "Rahul (Son)",
+    "preferred_callback_window": "19:00-20:30 IST",
+    "conditions": ["Type 2 Diabetes", "Hypertension"],
+    "source": "seeded",
+    "medicines": [
+      {
+        "generic_name": "Metformin 500mg",
+        "dosage_text": "1 tab OD before breakfast",
+        "visual_cue_hi": "badi safed goli",
+        "visual_cue_mr": "mothi pandhri goli",
+        "meal_anchor_hi": "subah nashte se pehle",
+        "meal_anchor_mr": "sakali nashtyachya aadhi",
+        "days_left": 4,
+        "fasting_hypoglycemia_risk": true
+      },
+      {
+        "generic_name": "Amlodipine 5mg",
+        "dosage_text": "1 tab OD after dinner",
+        "visual_cue_hi": "chhoti gulabi goli",
+        "visual_cue_mr": "chhoti gulabi goli",
+        "meal_anchor_hi": "raat ke khane ke baad",
+        "meal_anchor_mr": "ratrichya jevananantar",
+        "days_left": 14,
+        "fasting_hypoglycemia_risk": false
+      }
+    ],
+    "latest_lab": {
+      "test_name": "Fasting Blood Sugar",
+      "previous_value": "150",
+      "current_value": "210",
+      "unit": "mg/dL",
+      "trend": "increased",
+      "measured_at": "2026-11-26T09:00:00+05:30",
+      "plain_hi": "Aapka khali pet sugar pichhle mahine 150 tha, is baar badh kar 210 ho gaya hai.",
+      "plain_mr": "Tumchi sakalchi sugar magchya mahinyat 150 hoti, ya veles vadhun 210 zali aahe."
+    },
+    "next_opd_date_iso": "2026-12-05",
+    "next_opd_date_display": "5 December",
+    "nearest_jan_aushadhi": "Civil Hospital Gate No. 2 Jan Aushadhi Kendra",
+    "prior_call_history": [
+      {
+        "date": "2026-11-22",
+        "note": "Reported feeling fine; reminded not to skip Metformin."
+      }
+    ]
+  },
+  {
+    "patient_id": "PT_002",
+    "name": "Ramesh Patil",
+    "aliases": ["ramesh", "ramesh patil", "rames"],
+    "age": 71,
+    "gender": "M",
+    "preferred_language": "mr-IN",
+    "line_id": "LINE_PATIL_SHARED",
+    "shared_phone_owner": "Suresh Patil (Son)",
+    "preferred_callback_window": "20:00-21:00 IST",
+    "conditions": ["Hypertension"],
+    "source": "seeded",
+    "medicines": [
+      {
+        "generic_name": "Telmisartan 40mg",
+        "dosage_text": "1 tab OD after morning tea/breakfast",
+        "visual_cue_hi": "chhoti peeli goli",
+        "visual_cue_mr": "chhoti pivli goli",
+        "meal_anchor_hi": "subah chai nashte ke baad",
+        "meal_anchor_mr": "sakali chaha nashtyanantar",
+        "days_left": 11,
+        "fasting_hypoglycemia_risk": false
+      }
+    ],
+    "latest_lab": {
+      "test_name": "Blood Pressure",
+      "previous_value": "136/86",
+      "current_value": "148/92",
+      "unit": "mmHg",
+      "trend": "slightly_elevated",
+      "measured_at": "2026-11-24T10:30:00+05:30",
+      "plain_hi": "Aapka BP pichhli baar 136/86 tha, is baar thoda badh kar 148/92 hua hai.",
+      "plain_mr": "Tumcha BP magchya veles 136/86 hota, aata thoda vadhun 148/92 zala aahe."
+    },
+    "next_opd_date_iso": "2026-12-12",
+    "next_opd_date_display": "12 December",
+    "nearest_jan_aushadhi": "Subhash Chowk Jan Aushadhi Store",
+    "prior_call_history": []
+  },
+  {
+    "patient_id": "PT_003",
+    "name": "Rekha Sharma",
+    "aliases": ["rekha", "rekha sharma"],
+    "age": 56,
+    "gender": "F",
+    "preferred_language": "hi-IN",
+    "line_id": "LINE_REKHA_01",
+    "shared_phone_owner": "Self",
+    "preferred_callback_window": "10:00-11:30 IST",
+    "conditions": ["Hypothyroidism", "Anemia"],
+    "source": "seeded",
+    "medicines": [
+      {
+        "generic_name": "Levothyroxine 50mcg",
+        "dosage_text": "1 tab OD empty stomach on waking",
+        "visual_cue_hi": "bahut chhoti safed goli",
+        "visual_cue_mr": "khup chhoti pandhri goli",
+        "meal_anchor_hi": "subah uthte hi khali pet, chai se aadha ghanta pehle",
+        "meal_anchor_mr": "sakali uthlyabarobar rikamya poti, chaha aadhi ardha taas",
+        "days_left": 18,
+        "fasting_hypoglycemia_risk": false
+      },
+      {
+        "generic_name": "Ferrous Sulfate + Folic Acid",
+        "dosage_text": "1 tab OD after dinner",
+        "visual_cue_hi": "laal goli",
+        "visual_cue_mr": "lal goli",
+        "meal_anchor_hi": "raat ke khane ke baad",
+        "meal_anchor_mr": "ratrichya jevananantar",
+        "days_left": 3,
+        "fasting_hypoglycemia_risk": false
+      }
+    ],
+    "latest_lab": {
+      "test_name": "Hemoglobin & TSH",
+      "previous_value": "Hb 9.1, TSH 7.8",
+      "current_value": "Hb 9.5, TSH 4.1",
+      "unit": "g/dL & mIU/L",
+      "trend": "thyroid_improved_hb_low",
+      "measured_at": "2026-11-25T11:00:00+05:30",
+      "plain_hi": "Aapka thyroid report behtar hua hai, par khoon abhi bhi thoda kam 9.5 hai.",
+      "plain_mr": "Tumcha thyroid report sudharla aahe, pan rakta ajun thode kami 9.5 aahe."
+    },
+    "next_opd_date_iso": "2026-12-08",
+    "next_opd_date_display": "8 December",
+    "nearest_jan_aushadhi": "District Hospital Main Pharmacy",
+    "prior_call_history": []
+  },
+  {
+    "patient_id": "PT_004",
+    "name": "Abdul Rashid",
+    "aliases": ["abdul", "rashid", "abdul rashid"],
+    "age": 68,
+    "gender": "M",
+    "preferred_language": "hi-IN",
+    "line_id": "LINE_ABDUL_01",
+    "shared_phone_owner": "Self",
+    "preferred_callback_window": "18:00-19:00 IST",
+    "conditions": ["Coronary Artery Disease", "Type 2 Diabetes"],
+    "source": "seeded",
+    "medicines": [
+      {
+        "generic_name": "Atorvastatin 20mg",
+        "dosage_text": "1 tab HS bedtime",
+        "visual_cue_hi": "lambai wali safed goli",
+        "visual_cue_mr": "lambat pandhri goli",
+        "meal_anchor_hi": "raat ko sone se pehle",
+        "meal_anchor_mr": "ratri zopnyapurvi",
+        "days_left": 9,
+        "fasting_hypoglycemia_risk": false
+      },
+      {
+        "generic_name": "Glimepiride 1mg",
+        "dosage_text": "1 tab OD with breakfast",
+        "visual_cue_hi": "chhoti hari goli",
+        "visual_cue_mr": "chhoti hirvi goli",
+        "meal_anchor_hi": "subah nashte ke saath",
+        "meal_anchor_mr": "sakali nashtyasobat",
+        "days_left": 12,
+        "fasting_hypoglycemia_risk": true
+      }
+    ],
+    "latest_lab": {
+      "test_name": "HbA1c",
+      "previous_value": "7.4",
+      "current_value": "8.3",
+      "unit": "%",
+      "trend": "increased",
+      "measured_at": "2026-11-21T16:15:00+05:30",
+      "plain_hi": "Aapka teen mahine ka sugar average 7.4 se badh kar 8.3 ho gaya hai.",
+      "plain_mr": "Tumcha teen mahinyancha sugar average 7.4 varun 8.3 zala aahe."
+    },
+    "next_opd_date_iso": "2026-12-10",
+    "next_opd_date_display": "10 December",
+    "nearest_jan_aushadhi": "Station Road Jan Aushadhi Kendra",
+    "prior_call_history": []
+  },
+  {
+    "patient_id": "PT_005",
+    "name": "Meenakshi Joshi",
+    "aliases": ["meenakshi", "minakshi", "meenakshi joshi"],
+    "age": 66,
+    "gender": "F",
+    "preferred_language": "mr-IN",
+    "line_id": "LINE_PATIL_SHARED",
+    "shared_phone_owner": "Suresh Patil (Shared Household with PT_002)",
+    "preferred_callback_window": "20:00-21:00 IST",
+    "conditions": ["Type 2 Diabetes"],
+    "source": "seeded",
+    "medicines": [
+      {
+        "generic_name": "Metformin 500mg",
+        "dosage_text": "1 tab BD after lunch & dinner",
+        "visual_cue_hi": "badi safed goli",
+        "visual_cue_mr": "mothi pandhri goli",
+        "meal_anchor_hi": "dopahar aur raat ke khane ke baad",
+        "meal_anchor_mr": "dupari aani ratrichya jevananantar",
+        "days_left": 20,
+        "fasting_hypoglycemia_risk": true
+      }
+    ],
+    "latest_lab": {
+      "test_name": "Fasting Blood Sugar",
+      "previous_value": "162",
+      "current_value": "134",
+      "unit": "mg/dL",
+      "trend": "improved",
+      "measured_at": "2026-11-27T08:45:00+05:30",
+      "plain_hi": "Aapki subah ki sugar 162 se kam hokar 134 aa gayi hai, bahut achha!",
+      "plain_mr": "Tumchi sakalchi sugar 162 varun kami houn 134 zali aahe, khup chhan!"
+    },
+    "next_opd_date_iso": "2026-12-19",
+    "next_opd_date_display": "19 December",
+    "nearest_jan_aushadhi": "Subhash Chowk Jan Aushadhi Store",
+    "prior_call_history": []
+  }
+]
