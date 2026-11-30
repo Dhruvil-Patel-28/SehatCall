@@ -1,4 +1,8 @@
-"""Automated clinical safety, FSM invariant, and TC-01..TC-30 verification suite."""
+"""Automated clinical safety and FSM invariant suite.
+
+Asserts 18 of the TC-01..TC-30 ids by name; see docs/sehatcall/roadmap.md for which
+cases remain rehearsal-only. Test names list the ids they cover.
+"""
 
 from __future__ import annotations
 

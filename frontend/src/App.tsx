@@ -191,6 +191,7 @@ export default function App() {
             micMuted={voice.micMuted}
             onToggleMicMute={voice.toggleMicMute}
             sttMode={voice.sttMode}
+            ttsProvider={voice.ttsProvider}
             onPttStart={voice.startPtt}
             onPttStop={voice.stopPtt}
             onStartCall={handleStartCall}

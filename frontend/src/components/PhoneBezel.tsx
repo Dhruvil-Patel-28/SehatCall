@@ -39,6 +39,7 @@ interface PhoneBezelProps {
   micMuted: boolean;
   onToggleMicMute: () => void;
   sttMode: 'server' | 'browser' | 'none';
+  ttsProvider: string | null;
   voiceMode: VoiceMode;
   onVoiceModeChange: (mode: VoiceMode) => void;
   speakerSafe: boolean;
@@ -87,6 +88,7 @@ export function PhoneBezel({
   micMuted,
   onToggleMicMute,
   sttMode,
+  ttsProvider,
   voiceMode,
   onVoiceModeChange,
   speakerSafe,
@@ -283,6 +285,11 @@ export function PhoneBezel({
                   </button>
                 </span>
               </div>
+              {ttsProvider === 'captions-only' && (
+                <div className="rounded-lg bg-amber-50 px-2 py-1 text-[11px] font-semibold text-amber-800">
+                  Voice audio unavailable — reply shown as captions. The call continues.
+                </div>
+              )}
               {captionsVisible ? (
                 <>
                   {lastTranscript && (

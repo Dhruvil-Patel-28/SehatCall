@@ -28,6 +28,7 @@ export function useVoiceCall({ providers, onTurnCommitted, onCallMetaChange }: U
   const [pttRecording, setPttRecording] = useState(false);
   const [micPermissionError, setMicPermissionError] = useState<string | null>(null);
   const [micMuted, setMicMuted] = useState(false);
+  const [ttsProvider, setTtsProvider] = useState<string | null>(null);
 
   const wsRef = useRef<WebSocket | null>(null);
   const activeAudioRef = useRef<HTMLAudioElement | null>(null);
@@ -141,6 +142,7 @@ export function useVoiceCall({ providers, onTurnCommitted, onCallMetaChange }: U
       setPlaybackSpeed(t.playback_speed);
       setFsmState(t.fsm_state_after);
       setVerifiedPatientId(t.verified_patient_id);
+      setTtsProvider(t.providers?.tts ?? null);
       if (t.family_sms_preview) {
         setFamilySmsPreview(t.family_sms_preview);
       }
@@ -379,6 +381,7 @@ export function useVoiceCall({ providers, onTurnCommitted, onCallMetaChange }: U
       setPlaybackSpeed(data.playback_speed);
       setVerifiedPatientId(null);
       setFsmState(data.fsm_state);
+      setTtsProvider(data.tts_provider ?? null);
       setLastCaption(data.reply_text);
       openWebSocket(data.call_id);
       onCallMetaChange();
@@ -492,6 +495,7 @@ export function useVoiceCall({ providers, onTurnCommitted, onCallMetaChange }: U
     setRingbackCountdown(0);
     setVerifiedPatientId(null);
     setFsmState('S1_GREETING_LANG_LOCK');
+    setTtsProvider(null);
     setLastCaption('');
     setLastTranscript('');
     setFamilySmsPreview(null);
@@ -527,6 +531,7 @@ export function useVoiceCall({ providers, onTurnCommitted, onCallMetaChange }: U
     micMuted,
     toggleMicMute,
     sttMode,
+    ttsProvider,
     startCall,
     hangUp,
     resetLocalState,
@@ -541,6 +546,7 @@ export function useVoiceCall({ providers, onTurnCommitted, onCallMetaChange }: U
       setPlaybackSpeed(last?.playback_speed || 0.9);
       setFsmState(last?.fsm_state_after || startResp.fsm_state);
       setVerifiedPatientId(last?.verified_patient_id || null);
+      setTtsProvider(last?.providers?.tts ?? startResp.tts_provider ?? null);
       setLastCaption(last?.reply_text || startResp.reply_text);
       setLastTranscript(last?.transcript || '');
       if (last?.family_sms_preview) setFamilySmsPreview(last.family_sms_preview);
