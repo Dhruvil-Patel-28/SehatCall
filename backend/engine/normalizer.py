@@ -103,16 +103,15 @@ LEXICON_PATTERNS: list[tuple[str, str]] = [
     # Relations only on self-identifying phrases: bare "beta"/"beti" is how elders ADDRESS the
     # agent ("Beta, main Savita bol rahi hoon"), never how they identify a relative.
     (
-        r"\b(mulga|mulgi|mulg[ie]+|son|daughter|relative|ghar wale|office mein|office men|office madhe|kaam par|kamavar)\b"
+        r"\b(mulg[aie]+|son|daughter|relative|ghar wale|office mein|office men|office madhe|kaam par|kamavar)\b"
         r"|\b(mera|mere|meri|majha|majhi|tyancha|tyanchi|tumcha|tumchi|unka|unki|hamara|hamari|apna|apni)\s+(beta|beti|bete|ladka|ladki)\b",
         "ROLE_RELATIVE",
     ),
-    # Rescheduling needs a real callback cue. Bare "kal"/"shaam"/"raat" is ordinary clinical
-    # vocabulary ("Kal ki report dekh li", "Raat ki goli kaunsi hai?").
+    # Rescheduling needs a real callback cue. Bare "kal"/"shaam"/"raat" — and a bare hour — is
+    # ordinary clinical vocabulary ("Kal ki report dekh li", "Raat ki goli kaunsi hai?").
     (
         r"\b(callback|baad mein|baad men|nantar)\b"
         r"|\b(call|phone)\s*(karo|kara|karein|kijiye|karu|karna|karaycha|karaychi|lagao)\b"
-        r"|\b(\d{1,2}|ek|do|teen|char|chaar|paanch|chhe|saat|sat|aath|ath|nau|das)\s*(baje|vajta)\b"
         r"|\b(shaam|raat|ratri|evening|kal|subah|morning)\b[^.]{0,24}\b(call|phone|baat)\b",
         "REQ_RESCHEDULE",
     ),
@@ -130,6 +129,13 @@ CLINICAL_TOPIC_NOUNS = (
     "dard", "chakkar", "test", "checkup", "opd", "daktar", "doctor", "nurse", "sikayat",
     "sujan", "saans", "diet", "nashta",
 )
+
+_TOPIC_NOUN_RE = re.compile(r"\b(?:" + "|".join(re.escape(n) for n in CLINICAL_TOPIC_NOUNS) + r")\b")
+
+
+def mentions_clinical_topic(latin_text: str) -> bool:
+    """True when the utterance names a clinical object, i.e. it is raising a topic."""
+    return bool(_TOPIC_NOUN_RE.search(latin_text))
 
 MARATHI_HINTS = (
     "aahe", "aahet", "mhanje", "mhanun", "madhe", "zala", "zali", "ghetli",
@@ -167,9 +173,7 @@ def normalize_utterance(text: str) -> NormalizedTurn:
             tags.append(tag)
 
     # "Kal report samajh nahi aaya" is a question about the report, not a request to repeat.
-    if "UX_REPEAT" in tags and any(
-        re.search(rf"\b{re.escape(noun)}\b", latin) for noun in CLINICAL_TOPIC_NOUNS
-    ):
+    if "UX_REPEAT" in tags and mentions_clinical_topic(latin):
         tags.remove("UX_REPEAT")
 
     lang = "mr-IN" if any(h in latin for h in MARATHI_HINTS) else "hi-IN"

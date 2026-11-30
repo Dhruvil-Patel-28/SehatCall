@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Activity, FileText, KeyRound, Stethoscope } from 'lucide-react';
+import { Activity, FileText, KeyRound, RotateCcw, Stethoscope } from 'lucide-react';
 import { AiXRayPanel } from './components/AiXRayPanel';
 import { NurseDeskPanel } from './components/NurseDeskPanel';
 import { OpdUploader } from './components/OpdUploader';
@@ -85,6 +85,16 @@ export default function App() {
     refreshWorkspace();
   };
 
+  const handleResetDemo = async () => {
+    if (!window.confirm('Clear all calls, nurse tickets and callbacks, and restore the seeded patients?')) {
+      return;
+    }
+    await fetch('/api/demo/reset', { method: 'POST' });
+    voice.resetLocalState();
+    setXrayTurns([]);
+    await refreshWorkspace();
+  };
+
   const activeSttLabel = providers?.stt.sarvam
     ? 'Sarvam Saaras'
     : providers?.stt.groq_whisper
@@ -131,6 +141,13 @@ export default function App() {
             <span className="rounded-lg border border-[#D6E2DF] bg-[#F7FAF9] px-2.5 py-1 font-mono text-[11px] text-[#4F6B66]">
               TTS: <strong className="text-[#0B6E68]">{activeTtsLabel}</strong>
             </span>
+            <button
+              onClick={handleResetDemo}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E7D3C3] bg-white px-3 py-1.5 text-xs font-semibold text-[#B45309] hover:border-[#B45309] hover:bg-amber-50"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              Reset Demo
+            </button>
             <button
               onClick={() => setKeysOpen(true)}
               className="inline-flex items-center gap-1.5 rounded-xl border border-[#C7D8D4] bg-white px-3 py-1.5 text-xs font-semibold text-[#102421] hover:border-[#0B6E68]"

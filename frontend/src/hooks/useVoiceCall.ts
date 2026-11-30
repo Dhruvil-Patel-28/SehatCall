@@ -478,6 +478,28 @@ export function useVoiceCall({ providers, onTurnCommitted, onCallMetaChange }: U
     });
   }, []);
 
+  const resetLocalState = useCallback(() => {
+    stopAudio(false);
+    if (wsRef.current) {
+      wsRef.current.close();
+      wsRef.current = null;
+    }
+    vad.pause();
+    callIdRef.current = null;
+    setCallId(null);
+    setCallStatus('idle');
+    setCallSeconds(0);
+    setRingbackCountdown(0);
+    setVerifiedPatientId(null);
+    setFsmState('S1_GREETING_LANG_LOCK');
+    setLastCaption('');
+    setLastTranscript('');
+    setFamilySmsPreview(null);
+    setPttRecording(false);
+    setMicMuted(false);
+    setIsProcessingTurn(false);
+  }, [stopAudio, vad]);
+
   return {
     callId,
     callStatus,
@@ -507,6 +529,7 @@ export function useVoiceCall({ providers, onTurnCommitted, onCallMetaChange }: U
     sttMode,
     startCall,
     hangUp,
+    resetLocalState,
     stopAudio: () => stopAudio(true),
     toggleSlow: () => sendTextTurn('', 'toggle_slow_mode', 'ui'),
     repeatLast: () => sendTextTurn('', 'repeat_last', 'ui'),

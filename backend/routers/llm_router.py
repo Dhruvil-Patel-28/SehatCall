@@ -11,7 +11,7 @@ from typing import Any
 import httpx
 
 from config import settings
-from engine.normalizer import CLINICAL_TOPIC_NOUNS, NormalizedTurn
+from engine.normalizer import NormalizedTurn, mentions_clinical_topic
 from engine.tools import ToolExecutor, get_scoped_tool_schemas
 
 
@@ -314,9 +314,7 @@ class LLMRouter:
 
             # A clinical question is not an identity answer. Re-ask for name + age instead of
             # fuzzy-matching "kal ki report" against the roster and declaring the caller unknown.
-            if norm.extracted_age is None and any(
-                re.search(rf"\b{re.escape(noun)}\b", latin) for noun in CLINICAL_TOPIC_NOUNS
-            ):
+            if norm.extracted_age is None and mentions_clinical_topic(latin):
                 return (
                     "Krupaya patient che naav aani vaya sanga?"
                     if lang == "mr-IN"

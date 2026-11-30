@@ -121,13 +121,11 @@ export function PhoneBezel({
 
   const speechEngineLabel = micMuted
     ? 'Mic Muted'
-    : sttMode === 'server'
-      ? vadListening
-        ? 'Hands-Free Silero VAD Active (1.4s pause)'
-        : 'VAD Paused'
-      : sttMode === 'browser'
-        ? 'Browser Speech Recognition (no STT key)'
-        : 'No speech engine available';
+    : {
+        server: vadListening ? 'Hands-Free Silero VAD Active (1.4s pause)' : 'VAD Paused',
+        browser: 'Browser Speech Recognition (no STT key)',
+        none: 'No speech engine available',
+      }[sttMode];
 
   return (
     <div className="flex flex-col gap-3">

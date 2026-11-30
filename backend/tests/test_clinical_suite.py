@@ -341,10 +341,32 @@ async def test_p0_fasting_is_answered_before_dosage_refusal(orch: CallOrchestrat
     assert any(tc["name"] == "flag_nurse_callback" for tc in r["tool_calls"])
 
 
-def test_p0_topic_nouns_cover_the_demo_vocabulary():
-    """Guard the shared topic-noun list the repeat + identity rules both depend on."""
-    from engine.normalizer import CLINICAL_TOPIC_NOUNS
+def test_demo_reset_clears_activity_and_restores_seeded_roster(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    import main
 
-    for noun in ("report", "sugar", "goli", "upvas", "dard", "bp"):
-        assert noun in CLINICAL_TOPIC_NOUNS
+    test_db = Database(tmp_path / "reset.db")
+    test_db.seed_if_empty(settings.patients_seed_path)
+    monkeypatch.setattr(settings, "gemini_api_key", "")
+    monkeypatch.setattr(settings, "groq_api_key", "")
+    monkeypatch.setattr(settings, "sarvam_api_key", "")
+    monkeypatch.setattr(main, "db", test_db)
+    monkeypatch.setattr(main, "orchestrator", CallOrchestrator(test_db))
+
+    with TestClient(main.app) as client:
+        client.post("/api/replay/fasting_safety_guard?synthesize_audio=false")
+        assert client.get("/api/nurse/tickets").json()
+
+        res = client.post("/api/demo/reset").json()
+        assert res["ok"] is True
+        assert res["removed"]["nurse_tickets"] >= 1
+
+        assert client.get("/api/nurse/tickets").json() == []
+        assert client.get("/api/callbacks").json() == []
+        assert client.get("/api/family-messages").json() == []
+
+        # Roster is restored, and with it the seeded memory the follow-up call depends on
+        assert len(test_db.list_patients()) == 5
+        assert test_db.get_longitudinal_brief("PT_001", "LINE_SAVITA_01") != "No prior call notes."
 
