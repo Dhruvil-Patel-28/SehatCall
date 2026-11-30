@@ -171,6 +171,9 @@ export default function App() {
             speakerSafe={voice.speakerSafe}
             onSpeakerSafeChange={voice.setSpeakerSafe}
             pttRecording={voice.pttRecording}
+            micMuted={voice.micMuted}
+            onToggleMicMute={voice.toggleMicMute}
+            sttMode={voice.sttMode}
             onPttStart={voice.startPtt}
             onPttStop={voice.stopPtt}
             onStartCall={handleStartCall}
